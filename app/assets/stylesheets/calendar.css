@@ -1,0 +1,134 @@
+body {
+  background: linear-gradient(
+    180deg,
+    rgb(43, 55, 140) 0%,
+    rgb(17, 17, 123) 15%,
+    rgba(0, 2, 18, 1) 100%
+  );
+  background-size: cover;
+  color: #d9f0ff;
+  background-repeat: no-repeat no-repeat;
+  background-position: center center;
+  margin: 0;
+  text-align: center;
+  min-width: 320px;
+  min-height: 100vh;
+  align-items: center;
+}
+
+.calendar-container {
+  display: flex;
+  gap: 8px;
+  margin: 20px;
+  height: 95vh;
+  overflow: auto;
+  position: relative;
+  scrollbar-width: thin;
+}
+
+.grid-content {
+  padding-top: 50px;
+  grid-area: auto;
+}
+
+.time-column {
+  position: sticky;
+  text-align: center;
+  color: #043d52;
+  border-radius: 10px;
+  left: 4px;
+  width: 80px;
+  height: 900px;
+  background-color: #d9f0ff;
+  flex-shrink: 0;
+}
+
+.grid-body {
+  display: flex;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-top: 20px;
+}
+
+.time-label {
+  display: grid;
+  position: sticky;
+  height: 60px;
+}
+
+.tech-column {
+  flex: 1;
+  min-width: 200px;
+  gap: 5px;
+  color: #022b3a;
+  border-radius: 10px;
+  text-align: left;
+  cursor: pointer;
+  position: relative;
+  height: 900px;
+  background-color: #e3f3fd;
+}
+
+.hour-line {
+  position: absolute;
+  width: 100%;
+  height: 1px;
+  background: #83c9f4;
+}
+
+.time-header,
+.tech-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  height: 50px;
+  line-height: 50px;
+  box-sizing: border-box;
+  background-color: #a3d5ff;
+  border-radius: 10px;
+  cursor: default;
+  text-align: center;
+  font-weight: bold;
+  color: #022b3a;
+  font-size: 32px;
+  border-bottom: 4px solid rgb(43, 54, 137);
+}
+
+.order-block {
+  position: absolute;
+  margin: 2px 4px;
+  padding: 8px;
+  border-radius: 10px;
+  background-color: #a3d5ff;
+  color: #022b3a;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  border-left: 4px solid rgb(43, 54, 137);
+  cursor: default;
+  box-sizing: border-box;
+  z-index: 10;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.price {
+  float: right;
+}
+
+.duration {
+  position: relative;
+  flex-shrink: 0;
+  bottom: 0;
+  flex: 1;
+}
+
+.flex-spacer {
+  flex: 1;
+}

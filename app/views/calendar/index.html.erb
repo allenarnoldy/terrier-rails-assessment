@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <h1 class="body">Technician Schedule </h1>
+  </head>
+  <body>
+  <div class="calendar-container">
+    <div class="time-column">
+      <div class="time-header">Time</div>
+      <% (5..18).each do |h| %>
+        <div class="hour-line" style="top: <%= ((h - 4) * 60) %>px;"></div>
+        <div class="time-label">
+          <div class="center">
+            <%= Time.parse("#{h}:00").strftime("%l:%M %p") %>
+          </div>
+        </div>
+      <% end %>
+    </div>
+  
+  <% @technician.each do |technician| %>
+  <div class="tech-column" onclick="calculateTimeGap(this, event, '<%= technician.name %>')">
+    <div class="tech-header"><%= technician.name %></div>
+    <% (5..18).each do |h| %>
+      <div class="hour-line" style="top: <%= ((h - 4) * 60) %>px;"></div>
+    <% end %>
+    <div class="grid-content">
+      <% current_orders = @orders_by_tech[technician.id] || [] %>
+
+      <% current_orders.each_with_index do |wo, index| %> 
+        <% positioning = calculate_order_layout(wo, current_orders) %>
+
+        <div class="order-block" 
+          data-start="<%= positioning[:start_min] %>" 
+          data-end="<%= positioning[:end_min] %>"
+          data-num="<%= index + 1 %>"
+          style="top: <%= positioning[:start_min] %>px; 
+                 height: <%= wo.duration %>px; 
+                 width: <%= positioning[:width] %>%; 
+                 left: <%= positioning[:left] %>%;">
+          <strong>
+            <%= wo.location.name %>, 
+            <span class="price">$<%= wo.price %></span><br> 
+            <%= wo.location.city %>
+          </strong>
+          <div class="flex-spacer"></div>
+          <div class="duration">
+            <%= wo.time.strftime("%l:%M %p") %> - <%= (wo.time + wo.duration.minutes).strftime("%l:%M %p") %>
+          </div>
+        </div>
+      <% end %>
+    </div>
+  </div>
+<% end %>
+  <script>
+  function calculateTimeGap(element, event, techName) {
+    if (event.target.closest('.order-block')) return;
+
+    const techColumn = element;
+    const clickY = event.clientY - techColumn.getBoundingClientRect().top;
+
+    const blocks = Array.from(element.querySelectorAll('.order-block'))
+    .map(b => ({ start: parseInt(b.dataset.start), end: parseInt(b.dataset.end) }))
+    .sort((a, b) => a.start - b.start);
+
+    const first = blocks.filter(b => b.end <= clickY).pop();
+    const second = blocks.find(b => b.start >= clickY);
+
+    const dayStartPx = 60;
+    const start = first ? first.end : dayStartPx;
+    const end   = second ? second.start : null;
+
+    if (end === null) {
+      alert(`${techName} has finished all work for the day.`);
+      return;
+    }
+
+    const gap = end - start;
+    const hours = Math.floor(gap / 60);
+    const minutes = gap % 60;
+
+    if (gap <= 0) {
+      alert(`${techName} has no time available here.`);
+      return;
+    }
+    if (gap % 60 === 0) {
+      alert(`${techName} has ${hours} hours available before next order.`);
+    }
+    else {
+    const timeStr = hours > 0 ? `${hours}h ${minutes}m` : `${minutes} minutes`;
+      alert(`${techName} has ${timeStr} available before next order.`);
+    }
+  }
+</script>
+
+</body>
+</html>
