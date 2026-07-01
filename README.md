@@ -12,7 +12,7 @@
    git clone https://github.com/allenarnoldy/terrier-rails-assessment.git
    ```
    ```
-   cd rails-assessment
+   cd terrier-rails-assessment
    ```
 
 2. Run the following commands:
@@ -21,6 +21,7 @@
    ```
    ```
    rails db:create db:migrate
+   ```
    ```
    rake import:all
    ```
